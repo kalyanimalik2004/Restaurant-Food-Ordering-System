@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Placed Successfully | Urban Crave</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.jpeg" alt="Urban Crave Logo" class="brand-logo-img">
+        <span>Urban Crave</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+          </a>
+        </li>
+        <li><a href="track-order.html">Track Order</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <div class="status-card">
+        <div class="success-icon">✓</div>
+        <h1 style="font-size: 1.8rem; color: var(--secondary); margin-bottom: 8px;">Order Placed Successfully!</h1>
+        <p style="color: var(--text-muted);">Thank you for ordering with Urban Crave. Your food is being processed by our kitchen.</p>
+
+        <div style="margin: 20px 0;">
+          <span style="font-size: 0.9rem; color: var(--text-muted); display: block;">Your Order ID:</span>
+          <span class="order-badge-id" id="displayOrderId">#----</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px;">
+          Keep this Order ID to track the real-time preparation and delivery status of your meal.
+        </p>
+
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+          <a id="btnTrackLink" href="track-order.html" class="btn btn-primary">Track Order Live →</a>
+          <a href="menu.html" class="btn btn-secondary">Order More Items</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Urban Crave. Made in Kolkata with ❤️</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get('orderId');
+
+      const idEl = document.getElementById('displayOrderId');
+      const trackLink = document.getElementById('btnTrackLink');
+
+      if (orderId) {
+        idEl.textContent = `#${orderId}`;
+        trackLink.href = `track-order.html?orderId=${orderId}`;
+      } else {
+        idEl.textContent = '#Pending';
+      }
+    });
+  </script>
+</body>
+</html>

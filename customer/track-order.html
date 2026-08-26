@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order | Urban Crave</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.jpeg" alt="Urban Crave Logo" class="brand-logo-img">
+        <span>Urban Crave</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+          </a>
+        </li>
+        <li><a href="track-order.html" class="active">Track Order</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container" style="max-width: 800px;">
+      
+      <div class="section-header" style="text-align: center; display: block; margin-bottom: 30px;">
+        <h1 class="section-title">Track Your Order Status</h1>
+        <p class="section-subtitle">Enter your Order ID below to view live order progress</p>
+      </div>
+
+      <!-- Search Box -->
+      <div class="checkout-card" style="margin-bottom: 30px;">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <input 
+            type="text" 
+            id="trackingOrderIdInput" 
+            class="form-control" 
+            placeholder="Enter Order ID (e.g. 1, 1025)" 
+            style="flex: 1; min-width: 200px;"
+          >
+          <button id="btnTrackOrder" class="btn btn-primary" style="min-width: 140px;">
+            🔍 Track Order
+          </button>
+        </div>
+        <div id="trackingErrorAlert" class="alert alert-danger" style="display: none; margin-top: 15px; margin-bottom: 0;"></div>
+      </div>
+
+      <!-- Empty Prompt State -->
+      <div id="trackingEmptyPrompt" class="status-card" style="margin-top: 0;">
+        <div class="feature-icon" style="font-size: 3rem; margin-bottom: 12px;">📍</div>
+        <h3>No Order Selected</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px;">
+          Please enter your Order ID above or place a new order to see live tracking.
+        </p>
+      </div>
+
+      <!-- Details & Timeline Section -->
+      <div id="trackingDetailsSection" style="display: none;">
+        
+        <!-- Status Card with Step Tracker -->
+        <div class="checkout-card" style="margin-bottom: 25px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid var(--border-light); flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Order Reference</span>
+              <span id="trackOrderIdDisplay" style="font-size: 1.4rem; font-weight: 700; color: var(--secondary);">#----</span>
+            </div>
+            <div>
+              <span id="trackStatusBadge" class="badge-status status-PLACED">PLACED</span>
+            </div>
+          </div>
+
+          <!-- Multi-Step Timeline -->
+          <div class="tracker-timeline" id="trackTimeline">
+            <!-- Dynamically populated via tracking.js -->
+          </div>
+        </div>
+
+        <!-- Customer & Order Summary Details -->
+        <div class="checkout-layout">
+          <!-- Customer info -->
+          <div class="checkout-card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: var(--secondary);">Delivery Details</h3>
+            
+            <div style="margin-bottom: 10px; font-size: 0.95rem;">
+              <strong style="color: var(--text-muted); display: block; font-size: 0.8rem;">Customer Name</strong>
+              <span id="trackCustomerName">-</span>
+            </div>
+
+            <div style="margin-bottom: 10px; font-size: 0.95rem;">
+              <strong style="color: var(--text-muted); display: block; font-size: 0.8rem;">Phone Number</strong>
+              <span id="trackPhone">-</span>
+            </div>
+
+            <div style="margin-bottom: 10px; font-size: 0.95rem;">
+              <strong style="color: var(--text-muted); display: block; font-size: 0.8rem;">Delivery Address</strong>
+              <span id="trackAddress">-</span>
+            </div>
+
+            <div style="font-size: 0.95rem;">
+              <strong style="color: var(--text-muted); display: block; font-size: 0.8rem;">Order Placed At</strong>
+              <span id="trackDate">-</span>
+            </div>
+          </div>
+
+          <!-- Items Breakdown -->
+          <div class="order-summary-card">
+            <h3 class="summary-title">Items Ordered</h3>
+
+            <div id="trackItemsList" style="margin-bottom: 15px; max-height: 200px; overflow-y: auto;">
+              <!-- Dynamically populated via tracking.js -->
+            </div>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="trackSubtotal">₹0</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="trackDeliveryFee">₹40</span>
+            </div>
+
+            <div class="summary-row total-row">
+              <span>Total Amount</span>
+              <span id="trackTotalAmount">₹0</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Urban Crave. Made in Kolkata with ❤️</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>

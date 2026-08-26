@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Management | Urban Crave Admin</title>
+  <link rel="icon" type="image/jpeg" href="images/logoad.jpeg">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <img src="images/logoad.jpeg" alt="Urban Crave" class="admin-logo-img">
+        <span>Urban Crave Admin</span>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">📊 <span>Dashboard</span></a></li>
+        <li><a href="menu-management.html" class="active">🍔 <span>Menu Management</span></a></li>
+        <li><a href="order-management.html">📦 <span>Order Management</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a href="#" id="btnLogout" style="color: #f87171; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin-bottom: 8px;">
+          🚪 <span>Logout</span>
+        </a>
+        <div style="font-size: 0.72rem; color: #71717a;">Made in Kolkata with ❤️</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      
+      <!-- Top Header -->
+      <header class="admin-header">
+        <h1 class="admin-page-title">Menu Management</h1>
+        <button id="btnOpenAddModal" class="btn btn-primary">
+          + Add New Food Item
+        </button>
+      </header>
+
+      <!-- Body Content -->
+      <main class="admin-body">
+        
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Food Catalog &amp; Pricing</h2>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Food Item</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Stock Toggle</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menuTableBody">
+                <!-- Dynamically populated via menu-management.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Add / Edit Food Modal -->
+  <div class="modal-overlay" id="foodModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Food Item</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+
+      <form id="foodForm">
+        <div class="modal-body">
+          <div id="modalErrorAlert" class="alert alert-danger" style="display: none;"></div>
+
+          <div class="form-group">
+            <label for="foodName">Food Name *</label>
+            <input type="text" id="foodName" class="form-control" placeholder="e.g. Farmhouse Pizza" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="foodCategory">Category *</label>
+              <select id="foodCategory" class="form-control" required>
+                <option value="Pizza">Pizza</option>
+                <option value="Burger">Burger</option>
+                <option value="Main Course">Main Course</option>
+                <option value="Appetizers">Appetizers</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Dessert">Dessert</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="foodPrice">Price (₹) *</label>
+              <input type="number" id="foodPrice" class="form-control" placeholder="199" min="1" step="any" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="foodImageUrl">Image URL</label>
+            <input type="url" id="foodImageUrl" class="form-control" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="form-group">
+            <label for="foodDescription">Description</label>
+            <textarea id="foodDescription" class="form-control" placeholder="Short appetizing description of the food item..."></textarea>
+          </div>
+
+          <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="foodAvailable" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
+            <label for="foodAvailable" style="margin-bottom: 0; cursor: pointer;">Mark as Available / In Stock</label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-modal-cancel">Cancel</button>
+          <button type="submit" id="btnSaveFood" class="btn btn-primary">Save Food Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/menu-management.js"></script>
+</body>
+</html>

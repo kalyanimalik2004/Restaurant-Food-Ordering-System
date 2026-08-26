@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Urban Crave</title>
+  <link rel="icon" type="image/jpeg" href="images/logoad.jpeg">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <img src="images/logoad.jpeg" alt="Urban Crave" class="admin-logo-img">
+        <span>Urban Crave Admin</span>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html" class="active">📊 <span>Dashboard</span></a></li>
+        <li><a href="menu-management.html">🍔 <span>Menu Management</span></a></li>
+        <li><a href="order-management.html">📦 <span>Order Management</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a href="#" id="btnLogout" style="color: #f87171; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin-bottom: 8px;">
+          🚪 <span>Logout</span>
+        </a>
+        <div style="font-size: 0.72rem; color: #71717a;">Made in Kolkata with ❤️</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      
+      <!-- Top Header -->
+      <header class="admin-header">
+        <h1 class="admin-page-title">Executive Dashboard</h1>
+        <div class="admin-user-profile">
+          <span>👤 Logged in as <strong>admin</strong></span>
+          <a href="../customer/index.html" target="_blank" class="btn btn-secondary btn-sm" style="margin-left: 15px;">
+            🌐 View Customer Site ↗
+          </a>
+        </div>
+      </header>
+
+      <!-- Body Content -->
+      <main class="admin-body">
+        
+        <!-- 4 Stat Metric Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrapper stat-icon-blue">📦</div>
+            <div>
+              <div class="stat-info-label">Total Orders</div>
+              <div class="stat-info-val" id="statTotalOrders">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper stat-icon-amber">⏳</div>
+            <div>
+              <div class="stat-info-label">Pending Orders</div>
+              <div class="stat-info-val" id="statPendingOrders">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper stat-icon-green">✅</div>
+            <div>
+              <div class="stat-info-label">Completed Orders</div>
+              <div class="stat-info-val" id="statCompletedOrders">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper stat-icon-orange">🍔</div>
+            <div>
+              <div class="stat-info-label">Food Items</div>
+              <div class="stat-info-val" id="statTotalFoods">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Table Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Customer Orders</h2>
+            <a href="order-management.html" class="btn btn-secondary btn-sm">View All Orders →</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date &amp; Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersTableBody">
+                <!-- Dynamically populated via dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

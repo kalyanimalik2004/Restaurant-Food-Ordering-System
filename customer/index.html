@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Crave | Fresh Food & Fast Delivery</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.jpeg" alt="Urban Crave Logo" class="brand-logo-img">
+        <span>Urban Crave</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+          </a>
+        </li>
+        <li><a href="track-order.html">Track Order</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Delicious Food, <span>Delivered Fresh.</span></h1>
+      <p class="hero-subtitle">Experience restaurant-quality meals prepared with authentic ingredients and brought straight to your doorstep.</p>
+      <div class="hero-actions">
+        <a href="menu.html" class="btn btn-primary">Browse Full Menu</a>
+        <a href="track-order.html" class="btn btn-secondary">Track Existing Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Features Grid -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Super Fast Delivery</h3>
+          <p>Hot and fresh food delivered within 30-45 minutes of ordering.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h3>Fresh Ingredients</h3>
+          <p>100% farm-fresh produce and high quality spices in every dish.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>Live Order Tracking</h3>
+          <p>Real-time status updates from kitchen preparation to delivery.</p>
+        </div>
+      </div>
+
+      <!-- Popular Dishes Section -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Popular Dishes</h2>
+          <p class="section-subtitle">Customer favorites crafted with passion</p>
+        </div>
+        <a href="menu.html" class="btn btn-outline btn-sm">View All Menu →</a>
+      </div>
+
+      <!-- Dynamic Food Grid -->
+      <div class="food-grid" id="foodGrid">
+        <!-- Dynamically rendered via menu.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Urban Crave. Made in Kolkata with ❤️</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
